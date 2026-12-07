@@ -73,6 +73,26 @@ regd_users.put('/auth/review/:isbn', (req, res) => {
     return res.json({ message: 'Review saved successfully.', reviews: book.reviews });
   });
 
+  regd_users.delete('/auth/review/:isbn', (req, res) => {
+    const { isbn } = req.params;
+    const username = req.session?.authorization?.username;
+  
+    if (!username) {
+      return res.status(401).json({ message: 'Please log in first.' });
+    }
+  
+    if (!Object.prototype.hasOwnProperty.call(books, isbn)) {
+      return res.status(404).json({ message: 'Book not found.' });
+    }
+  
+    const reviews = books[isbn].reviews;
+    if (!Object.prototype.hasOwnProperty.call(reviews, username)) {
+      return res.status(404).json({ message: 'You have no review for this book.' });
+    }
+  
+    delete reviews[username];
+    return res.json({ message: 'Review deleted successfully.', reviews });
+  });
 module.exports.authenticated = regd_users;
 module.exports.isValid = isValid;
 module.exports.users = users;
