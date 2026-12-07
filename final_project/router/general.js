@@ -95,6 +95,17 @@ async function getBookByISBN(isbn, baseUrl = 'http://localhost:5000') {
   return response.data;
 }
 
+async function getBooksByAuthor(author, baseUrl = 'http://localhost:5000') {
+  const response = await axios.get(`/author/${encodeURIComponent(author)}`, {
+    baseURL: baseUrl,
+    timeout: 10000
+  });
+
+  return response.data;
+}
+
+module.exports.getBooksByAuthor = getBooksByAuthor;
+
 module.exports.getBookByISBN = getBookByISBN;
 
 module.exports.getAllBooks = getAllBooks;
