@@ -104,6 +104,17 @@ async function getBooksByAuthor(author, baseUrl = 'http://localhost:5000') {
   return response.data;
 }
 
+async function getBooksByTitle(title, baseUrl = 'http://localhost:5000') {
+  const response = await axios.get(`/title/${encodeURIComponent(title)}`, {
+    baseURL: baseUrl,
+    timeout: 10000
+  });
+
+  return response.data;
+}
+
+module.exports.getBooksByTitle = getBooksByTitle;
+
 module.exports.getBooksByAuthor = getBooksByAuthor;
 
 module.exports.getBookByISBN = getBookByISBN;
